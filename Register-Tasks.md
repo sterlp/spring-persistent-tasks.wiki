@@ -14,7 +14,7 @@ SpringBeanTask<String> task1() {
 This closure will we wrapped in the default `TransactionalTempalte`
 ```java
 @Bean("transactionalClosure")
-TransactionalTask<PersonBE> transactionalClosure(PersonRepository personRepository) {
+TransactionalTask<String> transactionalClosure(PersonRepository personRepository) {
     return name -> {
         personRepository.save(new PersonBE(name));
         personRepository.save(new PersonBE(name));
