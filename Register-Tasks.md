@@ -16,8 +16,8 @@ This closure will we wrapped in the default `TransactionalTempalte`
 @Bean("transactionalClosure")
 TransactionalTask<String> transactionalClosure(PersonRepository personRepository) {
     return name -> {
-        personRepository.save(new PersonBE(name));
-        personRepository.save(new PersonBE(name));
+        personRepository.save(new PersonBE(name + "foo"));
+        personRepository.save(new PersonBE(name + "bar"));
     };
 }
 ```
