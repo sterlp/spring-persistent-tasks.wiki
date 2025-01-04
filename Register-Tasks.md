@@ -12,6 +12,7 @@ SpringBeanTask<String> task1() {
 # Define a closure which has a transactional workload
 
 This closure will we wrapped in the default `TransactionalTempalte`
+```java
 @Bean("transactionalClosure")
 TransactionalTask<PersonBE> transactionalClosure(PersonRepository personRepository) {
     return name -> {
@@ -19,6 +20,7 @@ TransactionalTask<PersonBE> transactionalClosure(PersonRepository personReposito
         personRepository.save(new PersonBE(name));
     };
 }
+```
 
 # Override the interface
 TaskId will be the method name.
