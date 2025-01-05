@@ -33,6 +33,17 @@ PersistentTask<String> savePersonInTrx(PersonRepository personRepository) {
 
 > **NOTE:** A `@Transactional` annotation will overwrite `isTransactional` flag
 
+## Define Timeouts for the default TransactionTemplate
+
+```java
+@Bean
+TransactionTemplate transactionTemplate(PlatformTransactionManager transactionManager) {
+    TransactionTemplate template = new TransactionTemplate(transactionManager);
+    template.setTimeout(10);
+    return template;
+}
+```
+
 ## Use Spring Transactional annotation
 
 ### Transactional Bean Class
