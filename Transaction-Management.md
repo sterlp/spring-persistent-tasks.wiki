@@ -36,6 +36,8 @@ PersistentTask<String> savePersonInTrx(PersonRepository personRepository) {
 ## Use Spring Transactional annotation
 
 ### Transactional Bean Class
+
+```java
 @Component("transactionalClass")
 @Transactional(timeout = 5, propagation = Propagation.MANDATORY)
 @RequiredArgsConstructor
@@ -46,11 +48,13 @@ public class TransactionalClass implements PersistentTask<String> {
         personRepository.save(new PersonBE(name));
     }
 }
+```
 
 ### Transactional accept method
 
 In this example the `REPEATABLE_READ` will be applied to the outside transaction
 
+```java
 @Component("transactionalMethod")
 @RequiredArgsConstructor
 static class TransactionalMethod implements PersistentTask<String> {
@@ -61,11 +65,13 @@ static class TransactionalMethod implements PersistentTask<String> {
         personRepository.save(new PersonBE(name));
     }
 }
+```
 
 ### Own Transaction
 
 No annotation or setting `REQUIRES_NEW` will force the framework to not wrap everything into a transactional template
 
+```java
 @Component("transactionalMethod")
 @RequiredArgsConstructor
 static class TransactionalMethod implements PersistentTask<String> {
@@ -76,3 +82,4 @@ static class TransactionalMethod implements PersistentTask<String> {
         personRepository.save(new PersonBE(name));
     }
 }
+```
