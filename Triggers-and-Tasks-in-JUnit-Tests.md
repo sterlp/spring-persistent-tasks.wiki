@@ -22,8 +22,13 @@ Now you can run any trigger manually using the `TriggerService`
     void testRunTriggerDirectly() {
         // GIVEN
         // setup your test and create any triggers needed
+        var trigger = TaskTriggerBuilder
+                .<Vehicle>newTrigger("task2")
+                .id("my-id") // will overwrite existing triggers
+                .state(new Vehicle("funny"))
+                .build();
 
-        // WHEN run any pending triggers
+        // WHEN create and directly run this trigger
         triggerService.run(triggerService.queue(trigger));
 
         // THEN
