@@ -1,1 +1,34 @@
 Welcome to the spring-persistent-tasks wiki!
+
+# Setup with Maven
+
+-   [Maven Central spring-persistent-tasks-core](https://central.sonatype.com/artifact/org.sterl.spring/spring-persistent-tasks-core/versions)
+
+```xml
+<dependency>
+    <groupId>org.sterl.spring</groupId>
+    <artifactId>spring-persistent-tasks-core</artifactId>
+    <version>1.x.x</version>
+</dependency>
+```
+
+# Create a Task
+
+```java
+@Bean
+PersistentTask<Vehicle> task1(VehicleHttpConnector vehicleHttpConnector) {
+    return v -> vehicleHttpConnector.send(v);
+}
+```
+
+# Trigger a task
+
+```java
+@Autowired
+PersistentTaskService persistentTaskService;
+
+public void triggerTask() {
+    persistentTaskService.runOrQueue(
+        TaskTriggerBuilder.newTrigger(Task3.NAME).state("trigger3").build());
+}
+
