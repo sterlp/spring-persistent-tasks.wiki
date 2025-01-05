@@ -31,7 +31,7 @@ PersistentTask<String> savePersonInTrx(PersonRepository personRepository) {
 }
 ```
 
-> **NOTE:** Any annotation will overwrite `isTransactional`flag
+> **NOTE:** A `@Transactional` annotation will overwrite `isTransactional` flag
 
 ## Use Spring Transactional annotation
 
