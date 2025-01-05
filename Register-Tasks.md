@@ -41,16 +41,36 @@ SpringBeanTask<String> task2() {
 }
 ```
 # Define a Bean class
+
 ```java
-@Component(Task3.NAME)
+@Component(BuildVehicleTask.NAME)
 @RequiredArgsConstructor
-public class Task3 implements SpringBeanTask<String> {
-    public static final String NAME = "task3";
-    private final FooService fooService;
+@Slf4j
+public class BuildVehicleTask implements PersistentTask<Vehicle> {
+
+    private static final String NAME = "buildVehicleTask";
+    public static final TaskId<Vehicle> ID = new TaskId<>(NAME);
+
+    private final VehicleRepository vehicleRepository;
 
     @Override
-    public void accept(String state) {
-        // DO STUFF
+    public void accept(Vehicle vehicle) {
+        // do stuff
+        // save
+        vehicleRepository.save(vehicle);
+    }
+    // OPTIONAL
+    @Override
+    public RetryStrategy retryStrategy() {
+        // run 5 times, multiply the execution count with 4, add the result in HOURS to now.
+        return new MultiplicativeRetryStrategy(5, ChronoUnit.HOURS, 4)
+    }
+    // OPTIONAL
+    // if the task in accept requires a DB transaction, join them together with the framework
+    // if true the TransactionTemplate is used. Set here any timeouts.
+    @Override
+    public boolean isTransactional() {
+        return true;
     }
 }
 ```
