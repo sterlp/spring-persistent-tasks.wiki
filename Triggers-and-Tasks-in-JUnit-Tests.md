@@ -52,7 +52,7 @@ Now you can run any trigger manually using the `TriggerService`
 
 Sometimes it might be useful quickly to execute all running tasks. This sample adds a method e.g. to your base test class which will trigger any task which is now due to be executed.
 
-```
+```java
   @Autowired
   protected TriggerService triggerService;
 
