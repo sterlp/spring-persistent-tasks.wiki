@@ -14,6 +14,8 @@ spring:
 
 Now you can run any trigger manually using the `TriggerService`
 
+> NOTE: Using the `TriggerService` is recommended to see any errors which might arise.
+
 ```java
     @Autowired
     private TriggerService triggerService;
@@ -67,9 +69,30 @@ Sometimes it might be useful quickly to execute all running tasks. This sample a
   }
 ```
 
+## Run all queued tasks in the future & retries
+
+A common use case is run tasks which should run in the future or just to wait that all retries are exceeded.
+
+```java
+  @Autowired
+  protected TriggerService triggerService;
+
+  protected int waitForDbSchedulerTasks(OffsetDateTime thenToRun) {
+    List<TriggerEntity> triggers;
+    int count = 0;
+    while (!(triggers = triggerService.lockNextTrigger("test", 1, thenToRun)).isEmpty()) {
+      triggerService.run(triggers.get(0));
+      ++count;
+    }
+    return count;
+  }
+```
+
 ## Async execution of Triggers
 
-It is also possible to define a test scheduler and use the async way to execute any triggers (without the spring scheduler which would trigger them automatically):
+It is also possible to define a test scheduler and use the async way to execute any triggers (without the spring scheduler which would trigger them automatically).
+
+> NOTE: Any errors are now in the log and are handled by the framework with retries etc.
 
 ```java
     @Configuration
