@@ -10,7 +10,7 @@ spring:
         scheduler-enabled: false
 ```
 
-## Manually run a task
+## Manually run one task
 
 Now you can run any trigger manually using the `TriggerService`
 
@@ -46,6 +46,25 @@ Now you can run any trigger manually using the `TriggerService`
         // THEN
         // any asserts you might need
     }
+```
+
+## Run all queued tasks
+
+Sometimes it might be useful quickly to execute all running tasks. This sample adds a method e.g. to your base test class which will trigger any task which is now due to be executed.
+
+```
+  @Autowired
+  protected TriggerService triggerService;
+
+  protected int waitForDbSchedulerTasks() {
+    TriggerEntity t;
+    int count = 0;
+    while ((t = triggerService.lockNextTrigger("test")) != null) {
+      triggerService.run(t);
+      ++count;
+    }
+    return count;
+  }
 ```
 
 ## Async execution of Triggers
