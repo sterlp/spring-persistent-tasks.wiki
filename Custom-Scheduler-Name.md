@@ -6,14 +6,15 @@ One possible way could be just to use a random string for each instance, which w
 
 ```java
 @Bean
-  SchedulerCustomizer schedulerCustomizer(Environment env) {
-    return new SchedulerCustomizer() {
-      public String name() {
-        var hostname = UUID.randomUUID().toString().substring(0, 8);
-        hostname = String.join("-", env.getActiveProfiles()) + "-" + hostname;
-        return hostname;
-      }
-    };
+SchedulerCustomizer schedulerCustomizer(Environment env) {
+  return new SchedulerCustomizer() {
+    public String name() {
+      var hostname = UUID.randomUUID().toString().substring(0, 8);
+      hostname = String.join("-", env.getActiveProfiles()) + "-" + hostname;
+      return hostname;
+    }
+  };
+}
 ```
 
 ## Azure example
