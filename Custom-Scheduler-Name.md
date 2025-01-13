@@ -6,7 +6,7 @@ To customize the way how the default `SchedulerService` is build the `SchedulerC
 SchedulerCustomizer schedulerCustomizer(Environment env) {
   return new SchedulerCustomizer() {
     public String name() {
-      var hostname = env.getProperty("COMPUTERNAME");
+      var hostname = env.getProperty("WEBSITE_INSTANCE_ID");
       var role = env.getProperty("APPSETTING_APPLICATIONINSIGHTS_ROLE_NAME", "").toLowerCase();
       if (role != "") {
         hostname = hostname + "-" + role;
