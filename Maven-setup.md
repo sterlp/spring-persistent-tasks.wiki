@@ -15,6 +15,13 @@
     <version>1.x.x</version>
 </dependency>
 ```
+## Setup Spring for Core
+
+```java
+@SpringBootApplication
+@EnableSpringPersistentTasks
+public class ExampleApplication {
+```
 
 # DB using liquibase
 
@@ -28,6 +35,18 @@ Dependency needed to setup the DB using liquibase
 </dependency>
 ```
 
+## Option 1: Just include the master file
+
+```xml
+<include file="spring-persistent-tasks/db.changelog-master.xml" />
+```
+
+## Option 2: import changesets on by one
+
+```xml
+<include file="spring-persistent-tasks/db/pt-changelog-v1.xml" />
+```
+
 # Enable a SPA management UI
 
 This dependency adds a spring react default UI to /task-ui. Assuming at least an instance of the spring persistent tasks is available on this node.
@@ -38,4 +57,13 @@ This dependency adds a spring react default UI to /task-ui. Assuming at least an
     <artifactId>spring-persistent-tasks-ui</artifactId>
     <version>1.x.x</version>
 </dependency>
+```
+
+## Setup Spring
+
+```java
+@SpringBootApplication
+@EnableSpringPersistentTasks
+@EnableSpringPersistentTasksUI
+public class ExampleApplication {
 ```
