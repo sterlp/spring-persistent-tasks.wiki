@@ -7,7 +7,7 @@ Any trigger follows a particular life cycle having the status:
 1. CANCELED => TriggerCanceledEvent
 
 
-![TriggerLifeCycleEvent](https://github.com/user-attachments/assets/651d3eaf-e1cb-4bd8-8a13-09970f64a5a7)
+![TriggerLifeCycleEvent](https://github.com/user-attachments/assets/7774702a-f44f-4b33-a269-e68d64bb7b66)
 
 # Create a custom life cycle listener
 
