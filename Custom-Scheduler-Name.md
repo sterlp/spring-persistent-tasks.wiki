@@ -1,6 +1,6 @@
 To customize the way how the default `SchedulerService` is build the `SchedulerCustomizer` interface can be used. 
 
-## Use random string
+# Use random string
 
 One possible way could be just to use a random string for each instance, which will change on each restart.
 
@@ -17,7 +17,7 @@ SchedulerCustomizer schedulerCustomizer(Environment env) {
 }
 ```
 
-## Azure example
+# Azure example
 
 In this example we use the azure web-application environment variables to set the scheduler name:
 
