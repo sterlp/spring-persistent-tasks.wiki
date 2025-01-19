@@ -12,6 +12,14 @@ Welcome to the spring-persistent-tasks wiki!
 </dependency>
 ```
 
+# Setup Spring
+
+```java
+@SpringBootApplication
+@EnableSpringPersistentTasks
+public class ExampleApplication {
+```
+
 # Create a Task
 
 ```java
