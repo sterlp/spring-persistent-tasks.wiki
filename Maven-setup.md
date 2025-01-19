@@ -59,7 +59,7 @@ This dependency adds a spring react default UI to /task-ui. Assuming at least an
 </dependency>
 ```
 
-## Setup Spring
+## Setup Spring Boot for the UI
 
 ```java
 @SpringBootApplication
