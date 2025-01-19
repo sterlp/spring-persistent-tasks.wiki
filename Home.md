@@ -35,8 +35,8 @@ PersistentTask<Vehicle> task1(VehicleHttpConnector vehicleHttpConnector) {
 @Autowired
 PersistentTaskService persistentTaskService;
 
-public void triggerTask() {
+public void triggerTask1(Vehicle vehicle) {
     persistentTaskService.runOrQueue(
-        TaskTriggerBuilder.newTrigger(Task3.NAME).state("trigger3").build());
+        TaskTriggerBuilder.newTrigger("task1").state(vehicle).build());
 }
-
+```
