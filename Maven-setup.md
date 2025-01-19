@@ -1,8 +1,8 @@
-### Maven
+# Maven
 
 -   [Maven Central spring-persistent-tasks-core](https://central.sonatype.com/artifact/org.sterl.spring/spring-persistent-tasks-core/versions)
 
-### Core
+# Core
 
 - Allows the build of triggers 
 - the execution of tasks
@@ -16,7 +16,7 @@
 </dependency>
 ```
 
-### DB using liquibase
+# DB using liquibase
 
 Dependency needed to setup the DB using liquibase
 
@@ -28,7 +28,7 @@ Dependency needed to setup the DB using liquibase
 </dependency>
 ```
 
-### Enable a SPA management UI
+# Enable a SPA management UI
 
 This dependency adds a spring react default UI to /task-ui. Assuming at least an instance of the spring persistent tasks is available on this node.
 
