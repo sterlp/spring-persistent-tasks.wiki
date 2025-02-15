@@ -1,4 +1,14 @@
+# Class overview
+
+<img width="686" alt="Task Interface" src="https://github.com/user-attachments/assets/7aa22231-ca1c-4b2c-938f-3f00a7a2c38e" />
+
+## Complex interface
+
+Allows the access to the state object and gives more informations about the current executed trigger. Furthermore a *task chain* can be executed by returning the next trigger.
+In case of a complex transactional task, the execution and creation of the next trigger is done in the same transaction.
+
 # Simple Closure
+
 TaskId will be the method name.
 ```java
 @Bean
