@@ -98,9 +98,10 @@ It is also possible to define a test scheduler and use the async way to execute 
 > NOTE: Any errors are now in the log and are handled by the framework with retries etc.
 
 ```java
-    @Configuration
+@Configuration
     public static class TestConfig {
-        @Primary
+        // @Primary // if more than one
+        @Bean
         SchedulerService schedulerService(
                 TriggerService triggerService, 
                 EditSchedulerStatusComponent editSchedulerStatus,
@@ -132,6 +133,17 @@ Now the `PersistentTaskService` has a method to trigger or to trigger and to wai
         // THEN
         // any asserts you might need
     }
+```
+
+## Waiting for all task which might trigger other tasks
+
+In some cases we have longer running triggers which may trigger new jobs. As so we have to wait.
+
+```java
+        Awaitility.await().atMost(Duration.ofMillis(1500)).until(() -> { // set the max wait time as needed
+            waitForDbSchedulerTasks();
+            return //* insert here your assert for the last task you wait for */;
+        });
 ```
 
 During the setup and cleanup it is possible to cancel any pending triggers:
