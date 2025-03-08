@@ -100,11 +100,11 @@ It is also possible to define a test scheduler and use the async way to execute 
 ```java
     @Configuration
     public static class TestConfig {
-
         @Primary
-        @SuppressWarnings("resource")
-        SchedulerService schedulerService(TriggerService triggerService, EditSchedulerStatusComponent editSchedulerStatus,
-                TransactionTemplate trx) throws UnknownHostException {
+        SchedulerService schedulerService(
+                TriggerService triggerService, 
+                EditSchedulerStatusComponent editSchedulerStatus,
+                TransactionTemplate trx) {
 
             final var taskExecutor = new TaskExecutorComponent(triggerService, 10);
             taskExecutor.setMaxShutdownWaitTime(Duration.ofSeconds(0));
