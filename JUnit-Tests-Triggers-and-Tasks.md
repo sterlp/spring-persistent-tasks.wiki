@@ -42,7 +42,7 @@ Now you can run any trigger manually using the `TriggerService`
         // GIVEN
         // setup your test call any method which might create triggers
 
-        // WHEN run any pending triggers
+        // WHEN run next pending trigger synchronously
         triggerService.run(triggerService.lockNextTrigger("test"));
 
         // THEN
@@ -58,6 +58,9 @@ Sometimes it might be useful quickly to execute all running tasks. This sample a
   @Autowired
   protected TriggerService triggerService;
 
+  /**
+   * Run all pending triggers synchronously
+   */
   protected int waitForDbSchedulerTasks() {
     TriggerEntity t;
     int count = 0;
@@ -121,8 +124,10 @@ Now the `PersistentTaskService` has a method to trigger or to trigger and to wai
         // GIVEN
         // setup your test and create any triggers needed
 
-        // WHEN run any pending triggers
-        persistentTaskService.executeTriggersAndWait();
+        // WHEN run any pending triggers asynchronously - but with and wait
+        var triggerKeys = persistentTaskService.executeTriggersAndWait();
+        // OR queue all triggers asynchronously - and return the futures
+        var futureTriggerKeys = persistentTaskService.executeTriggers();
 
         // THEN
         // any asserts you might need
