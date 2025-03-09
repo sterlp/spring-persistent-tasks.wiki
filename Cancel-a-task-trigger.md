@@ -34,7 +34,7 @@ As soon a task is triggered, a task may decide to cancel or to fail itself. Both
     @Test
     void tesFailRunningTriggerNoRetry() {
         // GIVEN
-        TaskId<String> taskId = taskService.replace("foo-cancel", c -> {
+        TaskId<String> taskId = taskService.replace("foo-fail", c -> {
             throw new FailTaskNoRetryException(c);
         });
         var key1 = subject.queue(taskId.newTrigger().build()).getKey();
