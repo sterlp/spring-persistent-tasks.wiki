@@ -1,11 +1,11 @@
 # Class overview
 
-<img width="686" alt="Task Interface" src="https://github.com/user-attachments/assets/7aa22231-ca1c-4b2c-938f-3f00a7a2c38e" />
+<img width="1404" alt="Task Interface" src="https://github.com/user-attachments/assets/242f6331-b2f2-436d-aa93-b2ee49ba65f9" />
 
-## Complex interface @since v1.6
 
-Allows the access to the state object and gives more informations about the current executed trigger. Furthermore a *task chain* can be executed by returning the next trigger.
-In case of a complex transactional task, the execution and creation of the next trigger is done in the same transaction.
+## RunningTriggerContextHolder @since v1.6
+
+Allows the access to the state object and gives more informations about the current executed trigger.
 
 # Simple Closure
 
