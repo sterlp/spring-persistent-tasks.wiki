@@ -164,7 +164,9 @@ During the setup and cleanup it is possible to cancel any pending triggers:
     }
 ```
 
-# Test Jar since v1.6
+# Test Jar
+
+> @since v1.6
 
 With 1.6 where is a `PersistentTaskTestService` and other helper classes in:
 
