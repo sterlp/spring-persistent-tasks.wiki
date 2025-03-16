@@ -10,6 +10,35 @@ spring:
         scheduler-enabled: false
 ```
 
+## Test support @since v1.6
+
+With 1.6 where is a `PersistentTaskTestService` and other helper methods like:
+
+- runNextTrigger
+- scheduleNextTriggersAndWait
+
+```xml
+<dependency>
+    <groupId>org.sterl.spring</groupId>
+    <artifactId>spring-persistent-tasks-test</artifactId>
+    <version>1.x.x</version>
+</dependency>
+```
+
+You may either include it in the component scan or build it manually in your test config:
+
+```java
+    @Configuration
+    public static class TestConfig {
+        @Bean
+        PersistentTaskTestService persistentTaskTestService(List<SchedulerService> schedulers, TriggerService triggerService) {
+            return new PersistentTaskTestService(schedulers, triggerService);
+        }
+```
+
+This class adds some test methods to wait, run or assert triggers.
+
+
 ## Manually run one task
 
 Now you can run any trigger manually using the `TriggerService`
@@ -163,30 +192,3 @@ During the setup and cleanup it is possible to cancel any pending triggers:
         schedulerService.shutdownNow(); // use .stop() if you want to wait
     }
 ```
-
-# Test Jar
-
-> @since v1.6
-
-With 1.6 where is a `PersistentTaskTestService` and other helper classes in:
-
-```xml
-<dependency>
-    <groupId>org.sterl.spring</groupId>
-    <artifactId>spring-persistent-tasks-test</artifactId>
-    <version>1.x.x</version>
-</dependency>
-```
-
-You may either include it in the component scan or build it manually in your test config:
-
-```java
-    @Configuration
-    public static class TestConfig {
-        @Bean
-        PersistentTaskTestService persistentTaskTestService(List<SchedulerService> schedulers, TriggerService triggerService) {
-            return new PersistentTaskTestService(schedulers, triggerService);
-        }
-```
-
-This class adds some test methods to wait, run or assert triggers.
