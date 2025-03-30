@@ -28,12 +28,13 @@ With 1.6 where is a `PersistentTaskTestService` and other helper methods like:
 You may either include it in the component scan or build it manually in your test config:
 
 ```java
-    @Configuration
-    public static class TestConfig {
+    @TestConfiguration
+    static class Config {
         @Bean
         PersistentTaskTestService persistentTaskTestService(List<SchedulerService> schedulers, TriggerService triggerService) {
             return new PersistentTaskTestService(schedulers, triggerService);
         }
+    }
 ```
 
 This class adds some test methods to wait, run or assert triggers.
