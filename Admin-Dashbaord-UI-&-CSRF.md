@@ -1,5 +1,7 @@
 Axios should work with the following spring config out of the box with csrf:
 
+
+## Spring Boot CSRF config for the UI
 ```java
 @Bean
 SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
