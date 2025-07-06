@@ -11,14 +11,18 @@
 ```
 
 ## Spring Setup
+
+```yml
 spring:
   liquibase:
       change-log: classpath:db/changelog/db.changelog-master.xml
+```
 
 ## Liquibase setup
 
 `db.changelog-master.xml`
 
+```xml
 <?xml version="1.1" encoding="UTF-8" standalone="no"?>
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
@@ -34,3 +38,4 @@ spring:
     <!-- any includes -->
 
 </databaseChangeLog>
+```
