@@ -1,7 +1,26 @@
 Axios should work with the following spring config out of the box with csrf:
 
+## Maven Setup
+
+```xml
+<dependency>
+    <groupId>org.sterl.spring</groupId>
+    <artifactId>spring-persistent-tasks-ui</artifactId>
+    <version>${spt.version}</version>
+</dependency>
+```
+
+## Spring setup
+
+```java
+@SpringBootApplication
+@EnableSpringPersistentTasks
+@EnableSpringPersistentTasksUI
+public class XYApplication 
+```
 
 ## Spring Boot CSRF config for the UI
+
 ```java
 @Bean
 SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
