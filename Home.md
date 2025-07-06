@@ -8,7 +8,7 @@ Welcome to the spring-persistent-tasks wiki!
 <dependency>
     <groupId>org.sterl.spring</groupId>
     <artifactId>spring-persistent-tasks-core</artifactId>
-    <version>1.x.x</version>
+    <version>2.x.x</version>
 </dependency>
 ```
 
